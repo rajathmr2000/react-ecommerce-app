@@ -10,7 +10,7 @@ const sortSearchMap = {
 }
 export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
-  async ( isPagination = false, { getState, rejectWithValue }) => {
+  async ( {isPagination = false }, { getState, rejectWithValue }) => {
     try {
       const { filters, items = [] } = getState().products;
 
@@ -35,13 +35,7 @@ export const fetchProducts = createAsyncThunk(
         //Rating sort
         result = response.data.products;
 
-        if( filters.page > 1 && isPagination ) {
-            console.log(items)
-            console.log(result)
-            result = [...items.products , ...result]
-        }
-
-        if( filters.minRating) {
+        if(filters.minRating) {
             result = result.data.products.filter((product)=> product.rating >= filters.minRating); 
         }
 
@@ -59,7 +53,8 @@ export const fetchProducts = createAsyncThunk(
       console.log(filters.page)
       console.log(result)
       response.data = {
-        products : result
+        products : result,
+        isPagination
       }
       return response.data;
     } catch (err) {
@@ -81,7 +76,6 @@ const productsSlice = createSlice({
       minRating: null,
       limit: 10,
       page: 1,
-      prevPage : 1,
       sortingWay : SORTING_WAY.ASC
     },
   },
@@ -101,8 +95,7 @@ const productsSlice = createSlice({
       state.filters.limit = action.payload;
     },
     setPage(state, action) {
-      state.filters.prevPage = state.filters.page
-      state.filters.page = state.filters.page + 1;
+      state.filters.page =  state.filters.page + 1;
     },
     setSortingWay(state,action) {
         state.filters.sortingWay = action.payload;
@@ -126,7 +119,16 @@ const productsSlice = createSlice({
       })
       .addCase(fetchProducts.fulfilled, (state, action) => {
         state.status = 'succeeded';
-        state.items = action.payload;
+        if (action.payload.isPagination) {
+          state.items = {
+            ...state.items,
+            products: [...(state.items.products || []), ...action.payload.products]
+          };
+        } else {
+          state.items = {
+            products: action.payload.products
+          };
+        }
       })
       .addCase(fetchProducts.rejected, (state, action) => {
         state.status = 'failed';

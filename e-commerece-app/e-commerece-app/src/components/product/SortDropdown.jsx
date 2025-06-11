@@ -25,7 +25,7 @@ export default function SortDropdown() {
         console.log(opt)
         setSortBy(opt);
         dispatch(setSortingWay(opt))
-        dispatch(fetchProducts())
+        dispatch(fetchProducts({isPagination : false}))
     };
 
     return (

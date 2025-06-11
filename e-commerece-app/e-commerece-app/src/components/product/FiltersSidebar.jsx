@@ -23,7 +23,7 @@ export default function FiltersSidebar() {
     }
     setSeleectedCategory(updatedCategory);
     dispatch(setCategory(updatedCategory));
-    dispatch(fetchProducts());
+    dispatch(fetchProducts({isPagination : false}));
   };
 
   const applyPrice = () => {
@@ -31,18 +31,18 @@ export default function FiltersSidebar() {
       min: minPrice ? parseFloat(minPrice) : null,
       max: maxPrice ? parseFloat(maxPrice) : null,
     }));
-    dispatch(fetchProducts());
+    dispatch(fetchProducts({isPagination : false}));
   };
 
   const applyRating = (rating) => {
     setSelectedRating(rating);
     dispatch(setMinRating(rating));
-    dispatch(fetchProducts());
+    dispatch(fetchProducts({isPagination : false}));
   };
 
   const resetFilters = () => {
     dispatch(clearFilters());
-    dispatch(fetchProducts());
+    dispatch(fetchProducts({isPagination : false}));
     setSeleectedCategory([]);
     setSelectedRating('')
     setMinPrice('');

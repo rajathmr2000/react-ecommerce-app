@@ -9,7 +9,7 @@ export default function ProductGrid() {
   const { items, status } = useSelector((state) => state.products);
 
   useEffect(() => {
-    dispatch(fetchProducts());
+    dispatch(fetchProducts({isPagination : false}));
   }, [dispatch]);
 
   if (status === 'loading') return <div>Loading products...</div>;

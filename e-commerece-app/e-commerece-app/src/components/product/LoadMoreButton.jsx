@@ -7,7 +7,7 @@ export default function LoadMoreButton() {
   const onLoadMoreClick = () => {
     console.log("clicked")
     dispatch(setPage())
-    dispatch(fetchProducts(true));
+    dispatch(fetchProducts({isPagination : true}));
   }
   return (
     <div className="flex justify-center mt-6">
