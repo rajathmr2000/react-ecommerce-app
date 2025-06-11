@@ -31,23 +31,30 @@ export const fetchProducts = createAsyncThunk(
 
       const response = await axios.get(url);
       let result = [];
+
+      //sorting logic may have to move from here
       if(response.data && response.data.products) {
         //Rating sort
         result = response.data.products;
 
         if(filters.minRating) {
-            result = result.data.products.filter((product)=> product.rating >= filters.minRating); 
+            result = result.filter((product)=> product.rating >= filters.minRating); 
         }
 
         // sorting based options selected
         if(filters.sortingWay) {
             switch(filters.sortingWay) {
-                case SORTING_WAY.ASC : result =  result.sort((product1, product2) => product1.price - product2.price)   
-                case SORTING_WAY.DEC: result =  result.sort((product1, product2) => product2.price - product1.price)
-                case SORTING_WAY.POP: result =  result.sort((product1, product2) => product2.rating - product1.rating)
+                case SORTING_WAY.ASC : 
+                      result = result.sort((product1, product2) => product1.price - product2.price);
+                      break;
+                case SORTING_WAY.DEC: 
+                      result = result.sort((product1, product2) => product2.price - product1.price);
+                      break;
+                case SORTING_WAY.POP:
+                     result =  result.sort((product1, product2) => product2.rating - product1.rating);
+                     break;
             }
         }
-
       }
 
       console.log(filters.page)
@@ -95,7 +102,7 @@ const productsSlice = createSlice({
       state.filters.limit = action.payload;
     },
     setPage(state, action) {
-      state.filters.page =  state.filters.page + 1;
+      state.filters.page =  action.payload;
     },
     setSortingWay(state,action) {
         state.filters.sortingWay = action.payload;

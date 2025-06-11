@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useSelector } from 'react-redux';
-import { setCategory, setPriceRange, setMinRating, clearFilters, fetchProducts } from '../../redux/slices/productsSlice';
+import { setCategory, setPriceRange, setMinRating, clearFilters, fetchProducts, setPage } from '../../redux/slices/productsSlice';
 import { fetchCategories } from '../../redux/slices/categoriesSlice';
 
 
@@ -23,6 +23,7 @@ export default function FiltersSidebar() {
     }
     setSeleectedCategory(updatedCategory);
     dispatch(setCategory(updatedCategory));
+    dispatch(setPage(1))
     dispatch(fetchProducts({isPagination : false}));
   };
 
@@ -31,17 +32,20 @@ export default function FiltersSidebar() {
       min: minPrice ? parseFloat(minPrice) : null,
       max: maxPrice ? parseFloat(maxPrice) : null,
     }));
+    dispatch(setPage(1))
     dispatch(fetchProducts({isPagination : false}));
   };
 
   const applyRating = (rating) => {
     setSelectedRating(rating);
     dispatch(setMinRating(rating));
+    dispatch(setPage(1))
     dispatch(fetchProducts({isPagination : false}));
   };
 
   const resetFilters = () => {
     dispatch(clearFilters());
+    dispatch(setPage(1))
     dispatch(fetchProducts({isPagination : false}));
     setSeleectedCategory([]);
     setSelectedRating('')
@@ -61,21 +65,21 @@ export default function FiltersSidebar() {
 
   return (
     <aside className="w-full max-w-xs pr-6">
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex space-x-6 items-center mb-4">
         <h2 className="text-lg font-semibold">Filters</h2>
-        <button onClick={resetFilters} className="text-sm text-gray-500 hover:underline">Clear filters</button>
+        <button onClick={resetFilters} className="text-sm text-gray-500 hover:underline underline">Clear filters</button>
       </div>
 
       <div className="mb-4">
         <h3 className="text-sm font-medium mb-2">Categories</h3>
         { status == "loading" ? "loading" : 
         <>
-`        {categories.map((cat, idx) => (
+        {categories.map((cat, idx) => (
           <label key={idx} className="block text-sm mb-1 cursor-pointer">
             <input type="checkbox" name="category" className="mr-2" checked={isChecked(cat)} onChange={() => applyCategory(cat)} />
             {cat}
           </label>
-        ))}`
+        ))}
         </>
         }
       </div>
