@@ -117,7 +117,7 @@ const productsSlice = createSlice({
         page: 1,
         sortingWay : SORTING_WAY.ASC
       };
-    },
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -151,7 +151,8 @@ export const {
   setLimit,
   setPage,
   clearFilters,
-  setSortingWay
+  setSortingWay,
+  setExtraProduct
 } = productsSlice.actions;
 
 export default productsSlice.reducer;

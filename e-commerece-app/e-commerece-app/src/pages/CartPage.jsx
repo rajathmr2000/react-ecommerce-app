@@ -1,7 +1,40 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react';
+import CartSection from '../components/cart/CartSection';
+import OrderSummary from '../components/cart/OrderSummary';
+import OrderInformation from '../components/cart/OrderInformation';
+import { useAuth } from '../context/authContect';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { fetchUserCart, deleteCart } from '../redux/slices/cartSlice';
 
-export default function CartPage() {
+const CartPage = () => {
+  const { userId } = useAuth();
+  const dispatch = useDispatch();
+  const { items, loading } = useSelector((state) => state.cart);
+
+  console.log(items)
+
+  useEffect(()=>{
+    dispatch(fetchUserCart(userId))
+  },[])
+
+  const handleRemove = (id) => {
+    dispatch(deleteCart(id))
+  };
+
+  if(loading) return <div>Loading...</div>
+
   return (
-    <div>CartPage</div>
-  )
-}
+    <div className="max-w-7xl mx-auto p-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="md:col-span-2">
+        <CartSection cartItems={items} onRemove={handleRemove} />
+        <OrderInformation />
+      </div>
+      <div>
+        <OrderSummary/>
+      </div>
+    </div>
+  );
+};
+
+export default CartPage;

@@ -1,12 +1,23 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react';
 import SearchBar from './searchBar';
 import { Link } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
+import { useAuth } from '../context/authContect';
+import axiosInstance from '../api/axiosInstance';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchCart } from '../redux/slices/cartSlice';
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { navBar } = useContent();
+  const { userId } = useAuth();
+  const dispatch = useDispatch();
+  const { items , status } = useSelector((state) => state.cart);
+
+  useEffect(()=>{
+   dispatch(fetchCart(userId))
+  },[])
   
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -37,7 +48,7 @@ export default function Navbar() {
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <path d="M16 10a4 4 0 0 1-8 0"></path>
               </svg>
-              <span className="ml-2 text-sm">3</span>
+              <span className="ml-2 text-sm">{items?.length}</span>
             </Link>
             <a href="/login" className="hidden sm:block text-gray-600 hover:text-gray-900 font-medium">{navBar.LoginButton}</a>
           </div>

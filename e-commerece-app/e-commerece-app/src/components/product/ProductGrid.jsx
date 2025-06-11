@@ -25,7 +25,7 @@ export default  React.memo(function ProductGrid() {
     <>
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 flex-1">
       {items?.products?.map((product) => (
-        <ProductCard key={product.id} name={product.title} price={product.price} picture={product.image}/>
+        <ProductCard key={product.id} name={product.title} price={product.price} picture={product.image} id={product.id}/>
       ))}
     </div>
     <LoadMoreButton />
