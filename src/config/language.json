@@ -1,0 +1,47 @@
+{
+    "header" : {
+       "title" :  "FREE SHIPPING ON ALL HERMAN MILLER FEB 25-28.",
+       "supportButton" : "SUPPORT"
+    },
+    "navBar" : {
+       "websiteButton" : "Website",
+       "myOrdersButton" : "My Orders",
+       "searchText" : "search",
+       "LoginButton" : "Login"
+    },
+    "relatedContent" : [
+        {
+            "title": "Lorem Ipsum",
+            "links": [
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" }
+            ]
+        },
+        {
+            "title": "Lorem Ipsum",
+            "links": [
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" }
+            ]
+        },
+        {
+            "title": "Lorem Ipsum",
+            "links": [
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" },
+                { "text": "Lorem", "url": "#" }
+            ]
+        }
+    ],
+    "footer" : {
+        "title" : "COPYRIGHTS SITE.COM. ALL RIGHTS RESERVED"
+    }
+}
