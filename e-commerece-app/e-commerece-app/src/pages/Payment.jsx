@@ -8,6 +8,7 @@ import { useAuth } from '../context/authContect';
 import { savePayment } from '../redux/slices/checkoutSlice';
 import { placeOrder } from '../redux/slices/orderPlacement';
 import { useNavigate } from 'react-router-dom';
+import LoaderOverlay from '../components/LoaderOverlay';
 const Payment = () => {
     const { userId, contactNo } = useAuth();
     const dispatch = useDispatch();
@@ -16,7 +17,6 @@ const Payment = () => {
     const { address } = useSelector((state => state.checkOut))
     const { status :orderStatus } = useSelector((state => state.orderPlacement));
     const navigate = useNavigate();
-
 
     console.log(items)
 
@@ -59,15 +59,13 @@ const Payment = () => {
 
     if(loading) return <div>Loading...</div>
 
-    if(orderStatus == "loading") { 
-        alert("Please wait...");
-    } else if(orderStatus == "succeeded") {
+
+    if(orderStatus == "succeeded") {
         alert("Order Placed");
         navigate('/orders', {
             replace: true,
             state: {}
         });
-
     } else if(orderStatus == "failed") {
         alert("Something went wrong")
     }
@@ -97,6 +95,9 @@ const Payment = () => {
             {items?.map((item)=> <CartItem item={item} onRemove={handleRemove} /> )}
             </div>
         </div>
+        {
+         orderStatus == "loading" ? <LoaderOverlay/>  : null
+        }
         </div>
     );
 };

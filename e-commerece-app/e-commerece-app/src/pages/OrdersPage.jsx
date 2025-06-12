@@ -3,22 +3,13 @@ import { useSelector, useDispatch } from 'react-redux';
 import { fetchUserOrders } from '../redux/slices/ordersSlice';
 import { useAuth } from '../context/authContect';
 import { setFilter } from '../redux/slices/ordersSlice';
-
-const ordersData = [
-  { id: 300, customer: "John", payment: "Paid", amount: "$400", address: "Los Angeles", date: "9-Jan-2022", status: "Confirmed" },
-  { id: 301, customer: "John", payment: "Paid", amount: "$400", address: "Los Angeles", date: "9-Jan-2022", status: "Confirmed" },
-  { id: 302, customer: "John", payment: "Paid", amount: "$400", address: "Los Angeles", date: "9-Jan-2022", status: "Confirmed" },
-  { id: 303, customer: "John", payment: "Paid", amount: "$400", address: "Los Angeles", date: "9-Jan-2022", status: "Confirmed" },
-  { id: 304, customer: "John", payment: "Paid", amount: "$400", address: "Los Angeles", date: "9-Jan-2022", status: "Cancelled" },
-  { id: 305, customer: "John", payment: "Paid", amount: "$400", address: "Los Angeles", date: "9-Jan-2022", status: "Cancelled" },
-];
+import LoaderOverlay from '../components/LoaderOverlay';
 
 const OrdersPage = () => {
   const [filter, setFilterVal] = useState('Last 7 Days');
   const { userId } = useAuth();
   const dispatch = useDispatch();
-  const { orders, filteredOrders, loading } = useSelector((state) => state.order);
-
+  const { orders, filteredOrders, status } = useSelector((state) => state.order);
 
   useEffect(()=>{
     dispatch(fetchUserOrders(userId))
@@ -28,10 +19,7 @@ const OrdersPage = () => {
     dispatch(setFilter(filter))
   },[filter])
 
-  if(loading) return <div>Loading...</div>
-
-  console.log(orders)
-  console.log(filteredOrders)
+  if(status == "loading") return <LoaderOverlay/>
 
   return (
     <div className="max-w-7xl mx-auto p-4">
