@@ -9,15 +9,15 @@ const OrdersPage = () => {
   const [filter, setFilterVal] = useState('Last 7 Days');
   const { userId } = useAuth();
   const dispatch = useDispatch();
-  const { orders, filteredOrders, status } = useSelector((state) => state.order);
+  const { filteredOrders, status } = useSelector((state) => state.order);
 
   useEffect(() => {
     dispatch(fetchUserOrders(userId))
-  }, [])
+  }, [dispatch, userId])
 
   useEffect(() => {
     dispatch(setFilter(filter))
-  }, [filter])
+  }, [dispatch, filter])
 
   if (status == "loading") return <LoaderOverlay />
 

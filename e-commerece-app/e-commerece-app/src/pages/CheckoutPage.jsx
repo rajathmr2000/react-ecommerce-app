@@ -23,7 +23,7 @@ const CheckoutPage = () => {
 
   useEffect(() => {
     dispatch(fetchUserCart(userId))
-  }, [])
+  }, [dispatch,userId])
 
 
   if (loading) return <div>Loading...</div>

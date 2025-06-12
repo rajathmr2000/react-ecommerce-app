@@ -16,7 +16,7 @@ const CartPage = () => {
 
   useEffect(() => {
     dispatch(fetchUserCart(userId))
-  }, [])
+  }, [userId,dispatch])
 
   const handleRemove = (id) => {
     dispatch(deleteCart(id))

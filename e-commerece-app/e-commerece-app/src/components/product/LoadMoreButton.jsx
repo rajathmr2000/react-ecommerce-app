@@ -10,12 +10,8 @@ export default function LoadMoreButton() {
     dispatch(setPage())
     dispatch(setPage(currentPage + 1))
     dispatch(fetchProducts({ isPagination: true }));
-    handleScroll()
   }
 
-  const handleScroll = () => {
-    scollRef?.current?.scrollIntoView({ behavior: 'smooth' });
-  };
   return (
     <div className="flex justify-center mt-6">
       <button className="border px-6 py-2 text-sm rounded hover:bg-gray-100" onClick={onLoadMoreClick}>

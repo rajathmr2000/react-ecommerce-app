@@ -12,7 +12,7 @@ export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
   async ({ isPagination = false }, { getState, rejectWithValue }) => {
     try {
-      const { filters, items = [] } = getState().products;
+      const { filters } = getState().products;
 
       const params = new URLSearchParams();
 

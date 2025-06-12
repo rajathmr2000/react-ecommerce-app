@@ -17,7 +17,6 @@ const Payment = () => {
     const { status: orderStatus } = useSelector((state => state.orderPlacement));
     const navigate = useNavigate();
 
-    console.log(items)
 
     const handleRemove = (id) => {
         dispatch(deleteCart(id))
@@ -54,7 +53,7 @@ const Payment = () => {
 
     useEffect(() => {
         dispatch(fetchUserCart(userId))
-    }, [])
+    }, [dispatch, userId])
 
     if (loading) return <div>Loading...</div>
 
