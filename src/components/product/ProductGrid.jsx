@@ -24,7 +24,7 @@ export default React.memo(function ProductGrid() {
   if (status == "succeeded" && items?.products?.length == 0)
     return <div>No results found</div>
 
-  
+
   return (
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 flex-1">
