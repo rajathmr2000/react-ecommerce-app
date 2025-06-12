@@ -40,7 +40,7 @@ export default function Navbar() {
 
           {/* Right Section: Cart and Login */}
           <div className="flex items-center space-x-4">
-            <Link to="/cart" className="flex items-center text-gray-600 hover:text-gray-900 font-medium">
+            <Link title="cart" to="/cart" className="flex items-center text-gray-600 hover:text-gray-900 font-medium">
               {/* Cart Icon SVG */}
               <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
