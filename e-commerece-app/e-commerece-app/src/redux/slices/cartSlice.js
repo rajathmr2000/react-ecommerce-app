@@ -75,7 +75,7 @@ export const fetchUserCart = createAsyncThunk(
   async (userId, { rejectWithValue }) => {
     try {
       const cartData = await axiosInstance.get(`/carts/user/${userId}`);
-      
+
       // enrich products
       const enrichedCart = await Promise.all(
         cartData.map(async (item) => {
@@ -140,7 +140,7 @@ const cartSlice = createSlice({
         state.items = state.items.filter(item => item.id !== action.payload);
       })
 
-       .addCase(fetchUserCart.pending, (state) => {
+      .addCase(fetchUserCart.pending, (state) => {
         state.loading = true;
         state.error = null;
       })

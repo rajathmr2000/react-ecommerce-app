@@ -16,15 +16,15 @@ export default function FiltersSidebar() {
 
   const applyCategory = (category) => {
     let updatedCategory = []
-    if(selectedCategory.includes(category)){
-        updatedCategory = selectedCategory?.filter((cat)=> cat!=category);
+    if (selectedCategory.includes(category)) {
+      updatedCategory = selectedCategory?.filter((cat) => cat != category);
     } else {
-        updatedCategory = [...selectedCategory, category];
+      updatedCategory = [...selectedCategory, category];
     }
     setSeleectedCategory(updatedCategory);
     dispatch(setCategory(updatedCategory));
     dispatch(setPage(1))
-    dispatch(fetchProducts({isPagination : false}));
+    dispatch(fetchProducts({ isPagination: false }));
   };
 
   const applyPrice = () => {
@@ -33,20 +33,20 @@ export default function FiltersSidebar() {
       max: maxPrice ? parseFloat(maxPrice) : null,
     }));
     dispatch(setPage(1))
-    dispatch(fetchProducts({isPagination : false}));
+    dispatch(fetchProducts({ isPagination: false }));
   };
 
   const applyRating = (rating) => {
     setSelectedRating(rating);
     dispatch(setMinRating(rating));
     dispatch(setPage(1))
-    dispatch(fetchProducts({isPagination : false}));
+    dispatch(fetchProducts({ isPagination: false }));
   };
 
   const resetFilters = () => {
     dispatch(clearFilters());
     dispatch(setPage(1))
-    dispatch(fetchProducts({isPagination : false}));
+    dispatch(fetchProducts({ isPagination: false }));
     setSeleectedCategory([]);
     setSelectedRating('')
     setMinPrice('');
@@ -72,15 +72,15 @@ export default function FiltersSidebar() {
 
       <div className="mb-4">
         <h3 className="text-sm font-medium mb-2">Categories</h3>
-        { status == "loading" ? <SectionLoader/> : 
-        <>
-        {categories.map((cat, idx) => (
-          <label key={idx} className="block text-sm mb-1 cursor-pointer">
-            <input type="checkbox" name="category" className="mr-2" checked={isChecked(cat)} onChange={() => applyCategory(cat)} />
-            {cat}
-          </label>
-        ))}
-        </>
+        {status == "loading" ? <SectionLoader /> :
+          <>
+            {categories.map((cat, idx) => (
+              <label key={idx} className="block text-sm mb-1 cursor-pointer">
+                <input type="checkbox" name="category" className="mr-2" checked={isChecked(cat)} onChange={() => applyCategory(cat)} />
+                {cat}
+              </label>
+            ))}
+          </>
         }
       </div>
 

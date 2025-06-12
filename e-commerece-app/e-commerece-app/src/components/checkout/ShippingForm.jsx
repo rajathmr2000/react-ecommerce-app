@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 const ShippingForm = ({ onSubmit, info }) => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState( info ||{
+  const [formData, setFormData] = useState(info || {
     firstName: '',
     lastName: '',
     address: '',
@@ -86,7 +86,7 @@ const ShippingForm = ({ onSubmit, info }) => {
         required
       />
 
-     <div className="flex flex-col md:flex-row gap-4">
+      <div className="flex flex-col md:flex-row gap-4">
         <select
           name="country"
           className="border p-3 flex-1"

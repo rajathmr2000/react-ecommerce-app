@@ -1,12 +1,11 @@
-import React from 'react'
 import RelatedColumn from './RelatedColumn'
 import { useContent } from '../../context/ContentContext';
 
 export default function RelatedSection() {
 
-  const { relatedContent } = useContent();
-  
-  return (
+    const { relatedContent } = useContent();
+
+    return (
         <section className="py-12">
             <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="border-t border-gray-400 pt-12 flex lg:justify-end">

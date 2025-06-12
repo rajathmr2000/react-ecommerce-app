@@ -8,9 +8,9 @@ const MainLayout = ({ children }) => {
     <div className="flex flex-col min-h-screen  2xl:w-full bg-blue-50">
       <Header />
       <Navbar />
-        <main className="flex-grow container mx-auto px-16 py-6">
-            {children}
-        </main>
+      <main className="flex-grow container mx-auto px-16 py-6">
+        {children}
+      </main>
       <RelatedSection />
       <Footer />
     </div>

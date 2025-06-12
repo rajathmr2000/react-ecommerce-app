@@ -89,13 +89,13 @@ const filterOrdersByDate = (orders, filter) => {
 
 const fetchOrderAmount = async (order) => {
   let total = 0;
-  
+
   for (const item of order.products) {
     const res = await fetch(`https://fake-ecommerce-app-api.onrender.com/products/${item.productId}`);
     const product = await res.json();
     total += product.price * item.quantity;
   }
-  
+
   return total;
 };
 

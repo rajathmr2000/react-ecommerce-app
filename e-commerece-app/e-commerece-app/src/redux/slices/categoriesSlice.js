@@ -21,7 +21,7 @@ const categoriesSlice = createSlice({
     error: null,
   },
   reducers: {
-    
+
   },
   extraReducers: (builder) => {
     builder

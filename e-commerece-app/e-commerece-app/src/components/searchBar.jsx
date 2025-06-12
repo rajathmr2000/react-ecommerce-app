@@ -1,9 +1,8 @@
-import React from 'react';
 import { useContent } from '../context/ContentContext';
 
 export default function SearchBar() {
 
-const { navBar } = useContent();
+  const { navBar } = useContent();
 
   return (
     <div className="relative">

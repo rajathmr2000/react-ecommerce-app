@@ -4,13 +4,13 @@ import axios from 'axios';
 import { SORTING_WAY } from '../../components/product/SortDropdown';
 
 const sortSearchMap = {
-  ASC : "aesc",
-  DEC : "desc",
-  POP : "pop"
+  ASC: "aesc",
+  DEC: "desc",
+  POP: "pop"
 }
 export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
-  async ( {isPagination = false }, { getState, rejectWithValue }) => {
+  async ({ isPagination = false }, { getState, rejectWithValue }) => {
     try {
       const { filters, items = [] } = getState().products;
 
@@ -25,7 +25,7 @@ export const fetchProducts = createAsyncThunk(
       if (filters.minRating !== null) params.append('minRating', filters.minRating);
       if (filters.limit) params.append('limit', filters.limit);
       if (filters.page) params.append('page', filters.page);
-      if(filters.sortingWay) params.append('sort', sortSearchMap[filters.sortingWay])
+      if (filters.sortingWay) params.append('sort', sortSearchMap[filters.sortingWay])
 
       const url = `https://fake-ecommerce-app-api.onrender.com/products?${params?.toString()}`;
 
@@ -33,34 +33,34 @@ export const fetchProducts = createAsyncThunk(
       let result = [];
 
       //sorting logic may have to move from here
-      if(response.data && response.data.products) {
+      if (response.data && response.data.products) {
         //Rating sort
         result = response.data.products;
 
-        if(filters.minRating) {
-            result = result.filter((product)=> product.rating >= filters.minRating); 
+        if (filters.minRating) {
+          result = result.filter((product) => product.rating >= filters.minRating);
         }
 
         // sorting based options selected
-        if(filters.sortingWay) {
-            switch(filters.sortingWay) {
-                case SORTING_WAY.ASC : 
-                      result = result.sort((product1, product2) => product1.price - product2.price);
-                      break;
-                case SORTING_WAY.DEC: 
-                      result = result.sort((product1, product2) => product2.price - product1.price);
-                      break;
-                case SORTING_WAY.POP:
-                     result =  result.sort((product1, product2) => product2.rating - product1.rating);
-                     break;
-            }
+        if (filters.sortingWay) {
+          switch (filters.sortingWay) {
+            case SORTING_WAY.ASC:
+              result = result.sort((product1, product2) => product1.price - product2.price);
+              break;
+            case SORTING_WAY.DEC:
+              result = result.sort((product1, product2) => product2.price - product1.price);
+              break;
+            case SORTING_WAY.POP:
+              result = result.sort((product1, product2) => product2.rating - product1.rating);
+              break;
+          }
         }
       }
 
       console.log(filters.page)
       console.log(result)
       response.data = {
-        products : result,
+        products: result,
         isPagination
       }
       return response.data;
@@ -83,7 +83,7 @@ const productsSlice = createSlice({
       minRating: null,
       limit: 10,
       page: 1,
-      sortingWay : SORTING_WAY.ASC
+      sortingWay: SORTING_WAY.ASC
     },
   },
   reducers: {
@@ -102,10 +102,10 @@ const productsSlice = createSlice({
       state.filters.limit = action.payload;
     },
     setPage(state, action) {
-      state.filters.page =  action.payload;
+      state.filters.page = action.payload;
     },
-    setSortingWay(state,action) {
-        state.filters.sortingWay = action.payload;
+    setSortingWay(state, action) {
+      state.filters.sortingWay = action.payload;
     },
     clearFilters(state) {
       state.filters = {
@@ -115,7 +115,7 @@ const productsSlice = createSlice({
         minRating: null,
         limit: 10,
         page: 1,
-        sortingWay : SORTING_WAY.ASC
+        sortingWay: SORTING_WAY.ASC
       };
     }
   },

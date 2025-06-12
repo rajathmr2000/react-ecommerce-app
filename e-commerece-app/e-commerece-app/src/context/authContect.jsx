@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from "react";
+import { createContext, useContext } from "react";
 import auth from "../auth/auth.json";
 
 const authContext = createContext();

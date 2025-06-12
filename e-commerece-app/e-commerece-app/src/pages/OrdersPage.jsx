@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { fetchUserOrders } from '../redux/slices/ordersSlice';
 import { useAuth } from '../context/authContect';
@@ -11,15 +11,15 @@ const OrdersPage = () => {
   const dispatch = useDispatch();
   const { orders, filteredOrders, status } = useSelector((state) => state.order);
 
-  useEffect(()=>{
+  useEffect(() => {
     dispatch(fetchUserOrders(userId))
-  },[])
+  }, [])
 
-  useEffect(()=>{
+  useEffect(() => {
     dispatch(setFilter(filter))
-  },[filter])
+  }, [filter])
 
-  if(status == "loading") return <LoaderOverlay/>
+  if (status == "loading") return <LoaderOverlay />
 
   return (
     <div className="max-w-7xl mx-auto p-4">

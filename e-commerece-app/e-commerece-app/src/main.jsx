@@ -12,9 +12,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
       <AuthProvider >
-      <ContentProvider>
-        <App />
-      </ContentProvider>
+        <ContentProvider>
+          <App />
+        </ContentProvider>
       </AuthProvider>
     </Provider>
   </StrictMode>,

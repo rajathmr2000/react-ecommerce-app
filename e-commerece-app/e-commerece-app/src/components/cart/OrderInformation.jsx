@@ -1,4 +1,3 @@
-import React, { useState } from 'react';
 import AccordionItem from '../AccordionItem';
 
 const OrderInformation = () => {

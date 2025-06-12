@@ -1,6 +1,6 @@
 
-import React, { useState } from 'react';
-import { addToCart, fetchCart } from '../../redux/slices/cartSlice';
+import { useState } from 'react';
+import { addToCart } from '../../redux/slices/cartSlice';
 import { useAuth } from '../../context/authContect';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -11,7 +11,7 @@ const ProductDetails = ({ product }) => {
   const dispatch = useDispatch();
   const [quantity, setQuantity] = useState(1);
   const navigate = useNavigate();
-  
+
 
   const handleDecrease = () => {
     if (quantity > 1) setQuantity(quantity - 1);
@@ -22,14 +22,14 @@ const ProductDetails = ({ product }) => {
   };
 
   const handleAddToCartClick = () => {
-    dispatch(addToCart( { userId : userId, productId : product.id, quantity : quantity }))
-    if(confirm(`Your product ${product.title} is added to your cart, Do you want to proceed to cart?`)) {
-        navigate("/cart")
+    dispatch(addToCart({ userId: userId, productId: product.id, quantity: quantity }))
+    if (confirm(`Your product ${product.title} is added to your cart, Do you want to proceed to cart?`)) {
+      navigate("/cart")
     } else {
-         navigate('/', {
-      replace: true,
-      state: {}
-    });
+      navigate('/', {
+        replace: true,
+        state: {}
+      });
     }
   }
 
@@ -37,12 +37,12 @@ const ProductDetails = ({ product }) => {
     <div className="max-w-6xl mx-auto p-4 grid grid-cols-1 md:grid-cols-2 gap-8">
       {/* Image Grid */}
       <div className="grid grid-cols-2 gap-4">
-        {[1,2,3,4].map((img, index) => (
+        {[1, 2, 3, 4].map((img, index) => (
           <div key={index} className="w-full aspect-square bg-gray-300 rounded">
             <ImageWithFallback
               src={img}
               alt={`Product image ${index + 1}`}
-              fallbackSrc={"https://picsum.photos/300"}  
+              fallbackSrc={"https://picsum.photos/300"}
               width={350}
               height={300}
             />

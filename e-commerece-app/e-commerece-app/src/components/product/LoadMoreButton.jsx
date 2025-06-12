@@ -1,6 +1,6 @@
-import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchProducts, setPage } from '../../redux/slices/productsSlice';
+
 export default function LoadMoreButton() {
   const dispatch = useDispatch();
   const currentPage = useSelector(state => state.products.filters.page);
@@ -9,7 +9,7 @@ export default function LoadMoreButton() {
     console.log("clicked")
     dispatch(setPage())
     dispatch(setPage(currentPage + 1))
-    dispatch(fetchProducts({isPagination : true}));
+    dispatch(fetchProducts({ isPagination: true }));
     handleScroll()
   }
 

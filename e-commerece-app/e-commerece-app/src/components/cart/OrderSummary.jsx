@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-const OrderSummary = ( {hidebutton}) => {
+const OrderSummary = ({ hidebutton }) => {
   const navigate = useNavigate();
   const [coupon, setCoupon] = useState('');
   const { items, loading } = useSelector((state) => state.cart);
 
-  if(loading) return <div>Loding...</div>
+  if (loading) return <div>Loding...</div>
 
   const subtotal = items.reduce((sum, item) => sum + item?.product?.price * parseInt(item.quantity), 0);
   const shipping = 'Calculated at the next step';
@@ -43,7 +43,7 @@ const OrderSummary = ( {hidebutton}) => {
         <span>${total}</span>
       </div>
 
-      { !hidebutton && <button className="w-full py-3 bg-black text-white font-semibold rounded" onClick={onhandleCheckOut}>
+      {!hidebutton && <button className="w-full py-3 bg-black text-white font-semibold rounded" onClick={onhandleCheckOut}>
         Continue to checkout
       </button>
       }

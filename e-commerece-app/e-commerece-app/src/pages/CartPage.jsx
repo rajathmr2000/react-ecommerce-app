@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import CartSection from '../components/cart/CartSection';
 import OrderSummary from '../components/cart/OrderSummary';
 import OrderInformation from '../components/cart/OrderInformation';
 import { useAuth } from '../context/authContect';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
 import { fetchUserCart, deleteCart } from '../redux/slices/cartSlice';
 import LoaderOverlay from '../components/LoaderOverlay';
 
@@ -15,9 +14,9 @@ const CartPage = () => {
 
   console.log(items)
 
-  useEffect(()=>{
+  useEffect(() => {
     dispatch(fetchUserCart(userId))
-  },[])
+  }, [])
 
   const handleRemove = (id) => {
     dispatch(deleteCart(id))
@@ -31,10 +30,10 @@ const CartPage = () => {
         <OrderInformation />
       </div>
       <div>
-        <OrderSummary/>
+        <OrderSummary />
       </div>
       {
-        loading ? <LoaderOverlay/> : null
+        loading ? <LoaderOverlay /> : null
       }
     </div>
   );

@@ -1,24 +1,24 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux';
-import { fetchProducts,setPage } from '../../redux/slices/productsSlice';
+import { fetchProducts, setPage } from '../../redux/slices/productsSlice';
 import { setSortingWay } from '../../redux/slices/productsSlice';
 
 export const SORTING_WAY = {
-    ASC : "ASC",
-    DEC : "DEC",
-    POP : "POP"
+    ASC: "ASC",
+    DEC: "DEC",
+    POP: "POP"
 }
 
 const options = {
-    ASC : "Low to High",
-    DEC:  "High to Low",
-    POP : "Popular"
+    ASC: "Low to High",
+    DEC: "High to Low",
+    POP: "Popular"
 }
 
 export default function SortDropdown() {
-     const dispatch = useDispatch();
+    const dispatch = useDispatch();
     const { items, status, sortingWay } = useSelector((state) => state.products);
-    const [sortBy, setSortBy] = useState( sortingWay || SORTING_WAY.ASC );
+    const [sortBy, setSortBy] = useState(sortingWay || SORTING_WAY.ASC);
 
     const handleChange = (e) => {
         let opt = Object.keys(options).find((key) => options[key] === e.target.value)
@@ -26,7 +26,7 @@ export default function SortDropdown() {
         setSortBy(opt);
         dispatch(setSortingWay(opt))
         dispatch(setPage(1))
-        dispatch(fetchProducts({isPagination : false}))
+        dispatch(fetchProducts({ isPagination: false }))
     };
 
     return (

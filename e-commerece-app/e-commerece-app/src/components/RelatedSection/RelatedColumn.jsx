@@ -1,7 +1,5 @@
-import React from 'react'
-
 export default function RelatedColumn({ title, links }) {
-  return (
+    return (
         <div>
             {/* Column Title */}
             <h3 className="font-bold text-gray-800 mb-4">{title}</h3>

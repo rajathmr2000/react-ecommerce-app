@@ -1,9 +1,7 @@
-import React from 'react'
 import Header from '../components/product/Header';
 import FiltersSidebar from '../components/product/FiltersSidebar';
 import ProductGrid from '../components/product/ProductGrid';
 import SortDropdown from '../components/product/SortDropdown';
-import LoadMoreButton from '../components/product/LoadMoreButton';
 
 export default function ProductsPage() {
   return (
