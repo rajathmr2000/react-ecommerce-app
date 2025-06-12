@@ -15,7 +15,9 @@ export default function Navbar() {
   const { items } = useSelector((state) => state.cart);
 
   useEffect(() => {
-    dispatch(fetchCart(userId))
+    if(userId) {
+      dispatch(fetchCart(userId))
+    }
   }, [userId, dispatch])
 
   const toggleMobileMenu = () => {
