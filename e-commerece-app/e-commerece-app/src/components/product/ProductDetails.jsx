@@ -38,7 +38,7 @@ const ProductDetails = ({ product }) => {
       {/* Image Grid */}
       <div className="grid grid-cols-2 gap-4">
         {[1, 2, 3, 4].map((img, index) => (
-          <div key={index} className="w-full aspect-square bg-gray-300 rounded">
+          <div key={index} className="w-full aspect-square bg-gray-300 rounded" tabIndex={0}>
             <ImageWithFallback
               src={img}
               alt={`Product image ${index + 1}`}
@@ -74,7 +74,7 @@ const ProductDetails = ({ product }) => {
 
           <div className="flex flex-col md:flex-row text-sm text-gray-500 gap-4">
             <p>Free standard shipping</p>
-            <p className="underline cursor-pointer">Free Returns</p>
+            <p className="underline cursor-pointer" tabIndex={0}>Free Returns</p>
           </div>
         </div>
       </div>
