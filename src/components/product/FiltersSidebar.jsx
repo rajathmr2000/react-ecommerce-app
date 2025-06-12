@@ -9,10 +9,10 @@ export default function FiltersSidebar() {
   const dispatch = useDispatch();
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
-  const [selectedCategory, setSeleectedCategory] = useState(useSelector((state) => state.products.filters.category) || []);
+  const selectedCategory = useSelector((state) => state.products.filters.category)
   const categories = useSelector((state) => state.categories.items);
   const status = useSelector((state) => state.categories.status);
-  const [selectedRating, setSelectedRating] = useState(useSelector((state) => state.products.filters.minRating) || "");
+  const selectedRating = useSelector((state) => state.products.filters.minRating)
 
   const applyCategory = (category) => {
     let updatedCategory = []
@@ -21,7 +21,6 @@ export default function FiltersSidebar() {
     } else {
       updatedCategory = [...selectedCategory, category];
     }
-    setSeleectedCategory(updatedCategory);
     dispatch(setCategory(updatedCategory));
     dispatch(setPage(1))
     dispatch(fetchProducts({ isPagination: false }));
@@ -37,7 +36,6 @@ export default function FiltersSidebar() {
   };
 
   const applyRating = (rating) => {
-    setSelectedRating(rating);
     dispatch(setMinRating(rating));
     dispatch(setPage(1))
     dispatch(fetchProducts({ isPagination: false }));
