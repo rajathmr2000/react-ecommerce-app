@@ -3,7 +3,7 @@ import CartItem from '../components/cart/CartItem';
 import PaymentForm from '../components/checkout/PaymentForm';
 import { useSelector, useDispatch } from 'react-redux';
 import { fetchUserCart, deleteCart } from '../redux/slices/cartSlice';
-import { useAuth } from '../context/authContect';
+import { useAuth } from '../context/AuthContect';
 import { savePayment } from '../redux/slices/checkoutSlice';
 import { placeOrder } from '../redux/slices/orderPlacement';
 import { Link, useNavigate } from 'react-router-dom';

@@ -6,7 +6,7 @@ import configureStore from 'redux-mock-store';
 import thunk from 'redux-thunk';
 import * as reactRedux from 'react-redux';
 import * as reactRouterDom from 'react-router-dom';
-import * as authContext from '../../context/authContect';
+import * as authContext from '../../context/AuthContect';
 
 // Setup redux mock store
 const middlewares = [thunk];

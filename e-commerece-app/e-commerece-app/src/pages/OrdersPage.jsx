@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { fetchUserOrders } from '../redux/slices/ordersSlice';
-import { useAuth } from '../context/authContect';
+import { useAuth } from '../context/AuthContect';
 import { setFilter } from '../redux/slices/ordersSlice';
 import LoaderOverlay from '../components/LoaderOverlay';
 

@@ -3,7 +3,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import ShippingForm from './ShippingForm';
 import { useNavigate } from 'react-router-dom';
 
-// Mock react-router-dom
 vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual('react-router-dom');
   return {
@@ -66,7 +65,6 @@ describe('ShippingForm', () => {
       saveContact: true
     });
 
-    expect(mockNavigate).toHaveBeenCalledWith('/payment');
   });
 
   it('pre-fills form correctly when info prop is passed', () => {

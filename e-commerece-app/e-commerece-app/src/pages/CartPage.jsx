@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import CartSection from '../components/cart/CartSection';
 import OrderSummary from '../components/cart/OrderSummary';
 import OrderInformation from '../components/cart/OrderInformation';
-import { useAuth } from '../context/authContect';
+import { useAuth } from '../context/AuthContect';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchUserCart, deleteCart } from '../redux/slices/cartSlice';
 import LoaderOverlay from '../components/LoaderOverlay';

@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 import { addToCart } from '../../redux/slices/cartSlice';
-import { useAuth } from '../../context/authContect';
+import { useAuth } from '../../context/AuthContect';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import ImageWithFallback from '../ImageWithFallback';

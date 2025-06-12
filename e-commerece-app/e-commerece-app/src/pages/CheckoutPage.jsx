@@ -4,7 +4,7 @@ import CartSection from '../components/cart/CartSection';
 import OrderSummary from '../components/cart/OrderSummary';
 import { useSelector, useDispatch } from 'react-redux';
 import { fetchUserCart, deleteCart } from '../redux/slices/cartSlice';
-import { useAuth } from '../context/authContect';
+import { useAuth } from '../context/AuthContect';
 import { saveAddress } from '../redux/slices/checkoutSlice';
 import { useNavigate } from 'react-router-dom';
 

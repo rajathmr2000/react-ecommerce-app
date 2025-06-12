@@ -3,7 +3,7 @@ import { useState } from 'react';
 import SearchBar from './searchBar';
 import { Link } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
-import { useAuth } from '../context/authContect';
+import { useAuth } from '../context/AuthContect';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchCart } from '../redux/slices/cartSlice';
 
