@@ -25,7 +25,10 @@ const ProductDetails = ({ product }) => {
     if(confirm(`Your product ${product.title} is added to your cart, Do you want to proceed to cart?`)) {
         navigate("/cart")
     } else {
-        navigate("/")
+         navigate('/', {
+      replace: true,
+      state: {}
+    });
     }
   }
 

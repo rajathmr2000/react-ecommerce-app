@@ -1,10 +1,13 @@
 import React from 'react';
 import CartItem from './CartItem';
-import { redirect, useNavigate } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
 const CartSection = ({ cartItems, onRemove }) => {
   const navigate = useNavigate()
   const handleClick = () => {
-    navigate("/")
+  navigate('/', {
+      replace: true,
+      state: { message: 'Welcome back!' }
+    });
   }
   return (
     <div>

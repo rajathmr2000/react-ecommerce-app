@@ -11,7 +11,7 @@ import { fetchCart } from '../redux/slices/cartSlice';
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { navBar } = useContent();
-  const { userId } = useAuth();
+  const { userId, userName } = useAuth();
   const dispatch = useDispatch();
   const { items , status } = useSelector((state) => state.cart);
 
@@ -50,7 +50,7 @@ export default function Navbar() {
               </svg>
               <span className="ml-2 text-sm">{items?.length}</span>
             </Link>
-            <a href="/login" className="hidden sm:block text-gray-600 hover:text-gray-900 font-medium">{navBar.LoginButton}</a>
+            <a href={ userName ? "/account" : "/login"} className="hidden sm:block text-gray-600 hover:text-gray-900 font-medium">{userName ? userName : navBar.LoginButton}</a>
           </div>
 
           {/* Mobile Menu Button */}

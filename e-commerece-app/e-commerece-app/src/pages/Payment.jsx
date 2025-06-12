@@ -7,12 +7,16 @@ import { fetchUserCart, deleteCart } from '../redux/slices/cartSlice';
 import { useAuth } from '../context/authContect';
 import { savePayment } from '../redux/slices/checkoutSlice';
 import { placeOrder } from '../redux/slices/orderPlacement';
+import { useNavigate } from 'react-router-dom';
 const Payment = () => {
     const { userId, contactNo } = useAuth();
     const dispatch = useDispatch();
     const { items, loading } = useSelector((state) => state.cart);
     const { payment } = useSelector((state => state.checkOut))
     const { address } = useSelector((state => state.checkOut))
+    const { status :orderStatus } = useSelector((state => state.orderPlacement));
+    const navigate = useNavigate();
+
 
     console.log(items)
 
@@ -54,6 +58,19 @@ const Payment = () => {
     },[])
 
     if(loading) return <div>Loading...</div>
+
+    if(orderStatus == "loading") { 
+        alert("Please wait...");
+    } else if(orderStatus == "succeeded") {
+        alert("Order Placed");
+        navigate('/orders', {
+            replace: true,
+            state: {}
+        });
+
+    } else if(orderStatus == "failed") {
+        alert("Something went wrong")
+    }
 
     return (
         <div className="max-w-6xl mx-auto p-4 grid grid-cols-1 md:grid-cols-2 gap-12">
