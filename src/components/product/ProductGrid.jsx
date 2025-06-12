@@ -18,13 +18,23 @@ export default React.memo(function ProductGrid() {
   }, [dispatch, items]);
 
 
-  if (status === 'failed') return <div>Failed to load products.</div>;
-  if (status == "succeeded" && items?.products?.length == 0) return <div>No results found</div>
+  if (status === 'failed')
+    return <div>Failed to load products.</div>
+
+  if (status == "succeeded" && items?.products?.length == 0)
+    return <div>No results found</div>
+
+  
   return (
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 flex-1">
         {items?.products?.map((product) => (
-          <ProductCard key={product.id} name={product.title} price={product.price} picture={product.image} id={product.id} />
+          <ProductCard
+            key={product.id} 
+            name={product.title} 
+            price={product.price} 
+            picture={product.image} 
+            id={product.id} />
         ))}
         {
           status == "loading" ? <SectionLoader /> : null
