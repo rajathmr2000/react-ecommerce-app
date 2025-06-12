@@ -4,6 +4,7 @@ import { addToCart, fetchCart } from '../../redux/slices/cartSlice';
 import { useAuth } from '../../context/authContect';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import ImageWithFallback from '../ImageWithFallback';
 
 const ProductDetails = ({ product }) => {
   const { userId } = useAuth();
@@ -38,13 +39,12 @@ const ProductDetails = ({ product }) => {
       <div className="grid grid-cols-2 gap-4">
         {[1,2,3,4].map((img, index) => (
           <div key={index} className="w-full aspect-square bg-gray-300 rounded">
-            <img
+            <ImageWithFallback
               src={img}
               alt={`Product image ${index + 1}`}
-              className="object-cover w-full h-full rounded"
-              onError={(e) => {
-                e.target.src = '/placeholder.png'; // fallback image
-              }}
+              fallbackSrc={"https://picsum.photos/300"}  
+              width={350}
+              height={300}
             />
           </div>
         ))}

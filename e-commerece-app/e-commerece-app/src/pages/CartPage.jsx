@@ -6,6 +6,7 @@ import { useAuth } from '../context/authContect';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { fetchUserCart, deleteCart } from '../redux/slices/cartSlice';
+import LoaderOverlay from '../components/LoaderOverlay';
 
 const CartPage = () => {
   const { userId } = useAuth();
@@ -22,7 +23,6 @@ const CartPage = () => {
     dispatch(deleteCart(id))
   };
 
-  if(loading) return <div>Loading...</div>
 
   return (
     <div className="max-w-7xl mx-auto p-4 grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -33,6 +33,9 @@ const CartPage = () => {
       <div>
         <OrderSummary/>
       </div>
+      {
+        loading ? <LoaderOverlay/> : null
+      }
     </div>
   );
 };

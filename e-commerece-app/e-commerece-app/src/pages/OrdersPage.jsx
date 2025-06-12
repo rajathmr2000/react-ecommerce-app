@@ -57,7 +57,7 @@ const OrdersPage = () => {
                 <td className="p-3">{order?.paymentStatus}</td>
                 <td className="p-3">{order?.amount}</td>
                 <td className="p-3">{order?.shippingAddress?.addressLine1}</td>
-                <td className="p-3">{order.date}</td>
+                <td className="p-3">{order?.date?.split("T")?.[0]}</td>
                 <td className={`p-3 font-medium ${order?.orderStatus?.toUpperCase() !== 'CONFIRMED' ? 'text-red-500' : 'text-green-600'}`}>
                   {order?.orderStatus}
                 </td>

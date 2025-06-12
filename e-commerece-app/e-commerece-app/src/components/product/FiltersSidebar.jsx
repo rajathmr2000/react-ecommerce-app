@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useSelector } from 'react-redux';
 import { setCategory, setPriceRange, setMinRating, clearFilters, fetchProducts, setPage } from '../../redux/slices/productsSlice';
 import { fetchCategories } from '../../redux/slices/categoriesSlice';
-
+import SectionLoader from '../SectionLoader';
 
 export default function FiltersSidebar() {
   const dispatch = useDispatch();
@@ -72,7 +72,7 @@ export default function FiltersSidebar() {
 
       <div className="mb-4">
         <h3 className="text-sm font-medium mb-2">Categories</h3>
-        { status == "loading" ? "loading" : 
+        { status == "loading" ? <SectionLoader/> : 
         <>
         {categories.map((cat, idx) => (
           <label key={idx} className="block text-sm mb-1 cursor-pointer">

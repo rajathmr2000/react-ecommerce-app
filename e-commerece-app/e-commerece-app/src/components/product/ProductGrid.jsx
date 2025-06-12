@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { fetchProducts, setPage } from '../../redux/slices/productsSlice';
 import LoadMoreButton from './LoadMoreButton';
 import ProductCard from './ProductCard';
+import SectionLoader from '../SectionLoader';
 
 export default  React.memo(function ProductGrid() {
   const dispatch = useDispatch();
@@ -18,7 +19,6 @@ export default  React.memo(function ProductGrid() {
   }, [dispatch, items]);
 
 
-  if (status === 'loading') return <div>Loading products...</div>;
   if (status === 'failed') return <div>Failed to load products.</div>;
   if(status == "succeeded" &&  items?.products?.length == 0 ) return <div>No results found</div>
   return (
@@ -27,6 +27,9 @@ export default  React.memo(function ProductGrid() {
       {items?.products?.map((product) => (
         <ProductCard key={product.id} name={product.title} price={product.price} picture={product.image} id={product.id}/>
       ))}
+      {
+        status == "loading" ? <SectionLoader /> : null
+      }
     </div>
     <LoadMoreButton />
     </>
