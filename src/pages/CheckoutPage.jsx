@@ -16,7 +16,6 @@ const CheckoutPage = () => {
   const { address } = useSelector((state => state.checkOut))
 
   const handleFormSubmit = (data) => {
-    console.log("Shipping info submitted:", data);
     dispatch(saveAddress(data))
     navigate("/payment")
   };
