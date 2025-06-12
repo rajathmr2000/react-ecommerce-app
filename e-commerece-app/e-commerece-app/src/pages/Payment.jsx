@@ -6,12 +6,13 @@ import { fetchUserCart, deleteCart } from '../redux/slices/cartSlice';
 import { useAuth } from '../context/authContect';
 import { savePayment } from '../redux/slices/checkoutSlice';
 import { placeOrder } from '../redux/slices/orderPlacement';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import LoaderOverlay from '../components/LoaderOverlay';
+
 const Payment = () => {
     const { userId, contactNo } = useAuth();
     const dispatch = useDispatch();
-    const { items, loading } = useSelector((state) => state.cart);
+    const { items = [], loading } = useSelector((state) => state.cart);
     const { payment } = useSelector((state => state.checkOut))
     const { address } = useSelector((state => state.checkOut))
     const { status: orderStatus } = useSelector((state => state.orderPlacement));
@@ -82,16 +83,18 @@ const Payment = () => {
 
                 <div>
                     <h2 className="text-xl font-semibold mb-4">Payment Details</h2>
-                    <PaymentForm info={payment} onSubmit={handlePaymentSubmit} />
+                    <PaymentForm info={payment} onSubmit={handlePaymentSubmit} disablePay={items.length <= 0}/>
                 </div>
             </div>
 
             <div>
                 <h2 className="text-lg font-semibold mb-4">Your cart</h2>
 
+                { items && items.length > 0 ? 
                 <div className="bg-white rounded shadow p-4">
                     {items?.map((item) => <CartItem item={item} onRemove={handleRemove} />)}
-                </div>
+                </div> : <Link to="/" className='underline'>Go Home to Buy products</Link>
+                }
             </div>
             {
                 orderStatus == "loading" ? <LoaderOverlay /> : null

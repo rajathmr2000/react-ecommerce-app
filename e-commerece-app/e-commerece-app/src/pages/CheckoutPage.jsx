@@ -6,7 +6,10 @@ import { useSelector, useDispatch } from 'react-redux';
 import { fetchUserCart, deleteCart } from '../redux/slices/cartSlice';
 import { useAuth } from '../context/authContect';
 import { saveAddress } from '../redux/slices/checkoutSlice';
+import { useNavigate } from 'react-router-dom';
+
 const CheckoutPage = () => {
+  const navigate = useNavigate()
   const { userId } = useAuth();
   const dispatch = useDispatch();
   const { items, loading } = useSelector((state) => state.cart);
@@ -15,6 +18,7 @@ const CheckoutPage = () => {
   const handleFormSubmit = (data) => {
     console.log("Shipping info submitted:", data);
     dispatch(saveAddress(data))
+    navigate("/payment")
   };
 
   const handleRemove = (id) => {
@@ -23,7 +27,7 @@ const CheckoutPage = () => {
 
   useEffect(() => {
     dispatch(fetchUserCart(userId))
-  }, [dispatch,userId])
+  }, [dispatch, userId])
 
 
   if (loading) return <div>Loading...</div>
@@ -41,7 +45,9 @@ const CheckoutPage = () => {
       </div>
 
       <div>
-        <CartSection cartItems={items} onRemove={handleRemove} />
+        {items?.length > 0 ?
+          <CartSection cartItems={items} onRemove={handleRemove} /> : null
+        }
         <OrderSummary hidebutton />
       </div>
     </div>

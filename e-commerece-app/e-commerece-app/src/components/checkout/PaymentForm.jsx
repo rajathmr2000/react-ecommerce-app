@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-const PaymentForm = ({ info, onSubmit }) => {
+const PaymentForm = ({ info, onSubmit, disablePay  }) => {
   const [formData, setFormData] = useState(info || {
     cardholderName: '',
     cardNumber: '',
@@ -8,6 +8,10 @@ const PaymentForm = ({ info, onSubmit }) => {
     expiryYear: '',
     cvc: '',
   });
+
+  useEffect(()=>{
+    setFormData(info)
+  },[info])
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -29,7 +33,7 @@ const PaymentForm = ({ info, onSubmit }) => {
         name="cardholderName"
         placeholder="Cardholder Name"
         className="border p-3 rounded"
-        value={formData.cardholderName}
+        value={formData?.cardholderName}
         onChange={handleChange}
         required
       />
@@ -38,7 +42,7 @@ const PaymentForm = ({ info, onSubmit }) => {
         name="cardNumber"
         placeholder="Card Number"
         className="border p-3 rounded"
-        value={formData.cardNumber}
+        value={formData?.cardNumber}
         onChange={handleChange}
         required
       />
@@ -46,7 +50,7 @@ const PaymentForm = ({ info, onSubmit }) => {
         <select
           name="expiryMonth"
           className="border p-3 rounded flex-1"
-          value={formData.expiryMonth}
+          value={formData?.expiryMonth}
           onChange={handleChange}
           role="month"
           required
@@ -69,7 +73,7 @@ const PaymentForm = ({ info, onSubmit }) => {
         <select
           name="expiryYear"
           className="border p-3 rounded flex-1"
-          value={formData.expiryYear}
+          value={formData?.expiryYear}
           onChange={handleChange}
           role="year"
           required
@@ -87,7 +91,7 @@ const PaymentForm = ({ info, onSubmit }) => {
           name="cvc"
           placeholder="CVC"
           className="border p-3 rounded w-24"
-          value={formData.cvc}
+          value={formData?.cvc}
           onChange={handleChange}
           required
         />
@@ -95,7 +99,8 @@ const PaymentForm = ({ info, onSubmit }) => {
 
       <button
         type="submit"
-        className="bg-black text-white p-3 rounded"
+        className="bg-black text-white p-3 rounded disabled:bg-black-100"
+        disabled={disablePay}
       >
         Pay with card
       </button>

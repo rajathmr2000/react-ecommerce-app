@@ -29,7 +29,9 @@ const CartPage = () => {
         <OrderInformation />
       </div>
       <div>
-        <OrderSummary />
+        { items?.length > 0 ? 
+          <OrderSummary /> : null
+        }
       </div>
       {
         loading ? <LoaderOverlay /> : null

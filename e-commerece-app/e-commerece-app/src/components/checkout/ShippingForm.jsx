@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 const ShippingForm = ({ onSubmit, info }) => {
-  const navigate = useNavigate();
   const [formData, setFormData] = useState(info || {
     firstName: '',
     lastName: '',
@@ -30,7 +28,6 @@ const ShippingForm = ({ onSubmit, info }) => {
   };
 
   const handleContinueShippingClick = (e) => {
-    navigate("/payment")
     handleSubmit(e)
   }
 
