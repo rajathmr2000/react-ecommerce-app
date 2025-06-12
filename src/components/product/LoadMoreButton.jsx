@@ -6,7 +6,6 @@ export default function LoadMoreButton() {
   const currentPage = useSelector(state => state.products.filters.page);
 
   const onLoadMoreClick = () => {
-    console.log("clicked")
     dispatch(setPage())
     dispatch(setPage(currentPage + 1))
     dispatch(fetchProducts({ isPagination: true }));

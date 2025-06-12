@@ -20,7 +20,6 @@ const PaymentForm = ({ info, onSubmit, disablePay  }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Payment form submitted:', formData);
     if (onSubmit) {
       onSubmit(formData);
     }

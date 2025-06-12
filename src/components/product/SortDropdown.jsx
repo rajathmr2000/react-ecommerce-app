@@ -22,7 +22,6 @@ export default function SortDropdown() {
 
     const handleChange = (e) => {
         let opt = Object.keys(options).find((key) => options[key] === e.target.value)
-        console.log(opt)
         setSortBy(opt);
         dispatch(setSortingWay(opt))
         dispatch(setPage(1))

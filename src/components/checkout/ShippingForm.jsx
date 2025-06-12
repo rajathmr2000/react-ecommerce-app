@@ -23,7 +23,6 @@ const ShippingForm = ({ onSubmit, info }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("inside sunmit")
     onSubmit(formData);
   };
 

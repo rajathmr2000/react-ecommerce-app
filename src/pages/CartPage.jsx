@@ -12,7 +12,7 @@ const CartPage = () => {
   const dispatch = useDispatch();
   const { items, loading } = useSelector((state) => state.cart);
 
-  console.log(items)
+
 
   useEffect(() => {
     dispatch(fetchUserCart(userId))

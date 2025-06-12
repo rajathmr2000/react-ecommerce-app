@@ -57,8 +57,7 @@ export const fetchProducts = createAsyncThunk(
         }
       }
 
-      console.log(filters.page)
-      console.log(result)
+      g(filters.page)
       response.data = {
         products: result,
         isPagination
