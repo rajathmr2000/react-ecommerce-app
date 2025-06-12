@@ -1,6 +1,6 @@
 import { useContent } from '../context/ContentContext';
 
-export default function Header() {
+export default function Footer() {
   const { footer } = useContent();
 
   return (

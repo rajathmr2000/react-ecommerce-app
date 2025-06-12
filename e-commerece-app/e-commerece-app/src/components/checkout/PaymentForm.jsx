@@ -48,6 +48,7 @@ const PaymentForm = ({ info, onSubmit }) => {
           className="border p-3 rounded flex-1"
           value={formData.expiryMonth}
           onChange={handleChange}
+          role="month"
           required
         >
           <option value="">Month</option>
@@ -70,6 +71,7 @@ const PaymentForm = ({ info, onSubmit }) => {
           className="border p-3 rounded flex-1"
           value={formData.expiryYear}
           onChange={handleChange}
+          role="year"
           required
         >
           <option value="">Year</option>

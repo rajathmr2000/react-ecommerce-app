@@ -1,18 +1,25 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
-import Header from './Header';
-import * as ContentContext from '../context/ContentContext';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import Footer from './Footer';
+import React from 'react';
+
+// Mock useContent hook
+vi.mock('../context/ContentContext', () => ({
+  useContent: () => ({
+    footer: { title: 'Mock Footer Title' }
+  })
+}));
 
 describe('Header component', () => {
-  it('renders footer title from context', () => {
-    // Mock the useContent hook
-    vi.spyOn(ContentContext, 'useContent').mockReturnValue({
-      footer: { title: 'Test Footer Title' }
-    });
+  it('renders the footer title from context', () => {
+    render(<Footer />);
+    expect(screen.getByText('Mock Footer Title')).toBeInTheDocument();
+  });
 
-    render(<Header />);
-
-    // Check if the footer title is rendered
-    expect(screen.getByText('Test Footer Title')).toBeInTheDocument();
+  it('renders with correct styles', () => {
+    render(<Footer />);
+    const footerText = screen.getByText('Mock Footer Title');
+    expect(footerText).toHaveClass('text-white');
+    expect(footerText).toHaveClass('uppercase');
   });
 });

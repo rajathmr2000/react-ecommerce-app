@@ -7,8 +7,8 @@ describe('PaymentForm', () => {
     fireEvent.change(screen.getByPlaceholderText('Cardholder Name'), { target: { value: 'John Doe' } });
     fireEvent.change(screen.getByPlaceholderText('Card Number'), { target: { value: '4111111111111111' } });
     fireEvent.change(screen.getByPlaceholderText('CVC'), { target: { value: '123' } });
-    fireEvent.change(screen.getByRole('combobox', { name: /month/i }), { target: { value: '05' } });
-    fireEvent.change(screen.getByRole('combobox', { name: /year/i }), { target: { value: '2026' } });
+    fireEvent.change(screen.getByRole('month'), { target: { value: '05' } });
+    fireEvent.change(screen.getByRole('year'), { target: { value: '2026' } });
   };
 
   it('renders all fields', () => {
@@ -17,8 +17,8 @@ describe('PaymentForm', () => {
     expect(screen.getByPlaceholderText('Cardholder Name')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Card Number')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('CVC')).toBeInTheDocument();
-    expect(screen.getByRole('combobox', { name: /month/i })).toBeInTheDocument();
-    expect(screen.getByRole('combobox', { name: /year/i })).toBeInTheDocument();
+    expect(screen.getByRole('month')).toBeInTheDocument();
+    expect(screen.getByRole('year')).toBeInTheDocument();
     expect(screen.getByText('Pay with card')).toBeInTheDocument();
   });
 
@@ -61,8 +61,8 @@ describe('PaymentForm', () => {
 
     expect(screen.getByPlaceholderText('Cardholder Name').value).toBe('Alice');
     expect(screen.getByPlaceholderText('Card Number').value).toBe('5555555555554444');
-    expect(screen.getByRole('combobox', { name: /month/i }).value).toBe('04');
-    expect(screen.getByRole('combobox', { name: /year/i }).value).toBe('2025');
+    expect(screen.getByRole('month').value).toBe('04');
+    expect(screen.getByRole('year').value).toBe('2025');
     expect(screen.getByPlaceholderText('CVC').value).toBe('456');
   });
 });

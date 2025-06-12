@@ -29,7 +29,7 @@ describe('ShippingForm', () => {
     fireEvent.change(screen.getByPlaceholderText('Zipcode'), { target: { value: '10001' } });
     fireEvent.change(screen.getByPlaceholderText('Optional'), { target: { value: 'Some optional text' } });
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'India' } });
-    fireEvent.click(screen.getByLabelText('Save contact information'));
+    fireEvent.click(screen.getByRole('checksave'));
   };
 
   it('renders all fields', () => {

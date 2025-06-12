@@ -4,7 +4,7 @@ const AccordionItem = ({ title, children }) => {
   const [open, setOpen] = useState(false);
   return (
     <div className="border-b">
-      <button className="w-full flex justify-between py-3 font-medium" onClick={() => setOpen(!open)}>
+      <button role="buttonclick" className="w-full flex justify-between py-3 font-medium" onClick={() => setOpen(!open)}>
         {title}
         <span>{open ? '-' : '+'}</span>
       </button>

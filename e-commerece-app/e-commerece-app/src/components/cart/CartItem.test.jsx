@@ -1,7 +1,6 @@
 import CartItem from "./CartItem";
 import { render, screen, fireEvent } from '@testing-library/react';
 
-
 // Optional: Mock ImageWithFallback (if it's simple enough)
 vi.mock('../ImageWithFallback', () => ({
   default: ({ src, alt }) => <img src={src} alt={alt} data-testid="fallback-image" />

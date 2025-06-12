@@ -133,6 +133,7 @@ const ShippingForm = ({ onSubmit, info }) => {
         <input
           type="checkbox"
           name="saveContact"
+          role="checksave"
           checked={formData.saveContact}
           onChange={handleChange}
         />

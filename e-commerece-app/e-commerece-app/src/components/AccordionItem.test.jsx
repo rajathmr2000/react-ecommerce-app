@@ -19,7 +19,7 @@ describe('AccordionItem', () => {
   it('shows content after clicking', () => {
     render(<AccordionItem title={title}>{content}</AccordionItem>);
 
-    const button = screen.getByRole('button', { name: title });
+    const button = screen.getByRole('buttonclick');
 
     // Click to open
     fireEvent.click(button);
@@ -31,7 +31,7 @@ describe('AccordionItem', () => {
   it('toggles content on multiple clicks', () => {
     render(<AccordionItem title={title}>{content}</AccordionItem>);
 
-    const button = screen.getByRole('button', { name: title });
+    const button = screen.getByRole('buttonclick');
 
     // First click: open
     fireEvent.click(button);

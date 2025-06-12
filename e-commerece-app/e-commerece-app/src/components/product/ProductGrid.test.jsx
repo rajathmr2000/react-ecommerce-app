@@ -1,10 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, cleanup } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import ProductGrid from './ProductGrid';
 import * as reactRedux from 'react-redux';
 import React from 'react';
 
-// Mock child components to isolate ProductGrid tests
 vi.mock('./ProductCard', () => ({
   default: ({ name }) => <div data-testid="product-card">{name}</div>,
 }));
@@ -17,18 +16,26 @@ vi.mock('../SectionLoader', () => ({
   default: () => <div data-testid="section-loader">Loading...</div>,
 }));
 
+vi.mock('../../redux/slices/productsSlice', () => ({
+  fetchProducts: vi.fn(() => ({ type: 'fetchProducts' })),
+  setPage: vi.fn(() => ({ type: 'setPage' })),
+}));
+
 describe('ProductGrid', () => {
   let dispatchMock;
-  let useSelectorMock;
 
   beforeEach(() => {
     dispatchMock = vi.fn();
-    useSelectorMock = vi.spyOn(reactRedux, 'useSelector');
     vi.spyOn(reactRedux, 'useDispatch').mockReturnValue(dispatchMock);
   });
 
+  afterEach(() => {
+    vi.resetAllMocks();
+    cleanup();
+  });
+
   it('renders loading state', () => {
-    useSelectorMock.mockReturnValue({
+    vi.spyOn(reactRedux, 'useSelector').mockReturnValue({
       items: { products: [] },
       status: 'loading',
     });
@@ -38,7 +45,7 @@ describe('ProductGrid', () => {
   });
 
   it('renders error state', () => {
-    useSelectorMock.mockReturnValue({
+    vi.spyOn(reactRedux, 'useSelector').mockReturnValue({
       items: { products: [] },
       status: 'failed',
     });
@@ -48,7 +55,7 @@ describe('ProductGrid', () => {
   });
 
   it('renders empty state', () => {
-    useSelectorMock.mockReturnValue({
+    vi.spyOn(reactRedux, 'useSelector').mockReturnValue({
       items: { products: [] },
       status: 'succeeded',
     });
@@ -63,7 +70,7 @@ describe('ProductGrid', () => {
       { id: 2, title: 'Product 2', price: 20, image: 'img2.jpg' },
     ];
 
-    useSelectorMock.mockReturnValue({
+    vi.spyOn(reactRedux, 'useSelector').mockReturnValue({
       items: { products: mockProducts },
       status: 'succeeded',
     });
